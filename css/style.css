@@ -1,0 +1,80 @@
+/* Mengatur font utama dan warna latar belakang */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #E5E7EB; /* gray-200 */
+}
+/* Kelas untuk menyembunyikan halaman yang tidak aktif */
+.page { display: none; }
+/* Kelas untuk menampilkan halaman yang aktif */
+.page.active { display: block; }
+
+/* Layout untuk halaman login/register */
+.auth-page.active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background-color: #374151; /* gray-700 */
+}
+
+/* Style untuk teks tugas yang sudah selesai (dicoret) */
+.completed .task-name, .completed .task-description {
+    text-decoration: line-through;
+    color: #9ca3af; /* gray-400 */
+}
+
+/* === PENGATURAN DRAG-TO-SCROLL === */
+.category-container {
+    cursor: grab;
+    user-select: none; /* Mencegah teks terseleksi saat drag */
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none;  /* Internet Explorer 10+ */
+}
+.category-container::-webkit-scrollbar {
+    display: none; /* Safari and Chrome */
+}
+.category-container.active-drag {
+    cursor: grabbing;
+}
+
+/* === ANIMASI === */
+@keyframes category-appear {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+.animate-category-appear {
+    animation: category-appear 0.4s ease-out;
+}
+
+@keyframes category-disappear {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+}
+.animate-category-disappear {
+    animation: category-disappear 0.3s ease-in forwards;
+}
+
+/* Animasi Notifikasi Toast */
+@keyframes toast-in {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+@keyframes toast-out {
+    from { transform: translateX(0); opacity: 1; }
+    to { transform: translateX(100%); opacity: 0; }
+}
+.toast-animate-in { animation: toast-in 0.5s ease-out forwards; }
+.toast-animate-out { animation: toast-out 0.5s ease-in forwards; }
